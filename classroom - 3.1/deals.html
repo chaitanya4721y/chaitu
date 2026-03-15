@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Today's Deals - Chaitanya Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css?v=3">
+    <link rel="stylesheet" href="assets/css/product.css?v=3">
+    <style>
+        .deals-header {
+            background-color: #fff;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .flash-sale-banner {
+            background: linear-gradient(45deg, #b12704, #c45500);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .countdown-timer {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 1.4rem;
+        }
+
+        .deal-badge {
+            background-color: #cc0c39;
+            color: white;
+            padding: 4px 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 2px;
+            margin-right: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <script src="assets/js/config.js"></script>
+    <!-- INLINED FIREBASE CONFIG (Required for file:// execution) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            setDoc,
+            query,
+            where,
+            orderBy,
+            limit,
+            startAfter,
+            Timestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCxU1AuqvaYzhIxfrrM6G7C-SUbI-LMzeQ",
+            authDomain: "clone-fc267.firebaseapp.com",
+            projectId: "clone-fc267",
+            storageBucket: "clone-fc267.firebasestorage.app",
+            messagingSenderId: "534034037428",
+            appId: "1:534034037428:web:91dfc3088f593d912a75e1",
+            measurementId: "G-0245L649PP"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+
+            // Expose to window
+            window.firebaseApp = app;
+            window.db = db;
+            window.auth = auth;
+
+            window.Firestore = {
+                collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc,
+                doc, setDoc, query, where, orderBy, limit, startAfter, Timestamp
+            };
+
+            window.FirebaseAuth = {
+                signInWithEmailAndPassword, createUserWithEmailAndPassword,
+                signOut, onAuthStateChanged, updateProfile
+            };
+
+            console.log("Firebase Inlined Initialized");
+        } catch (e) {
+            console.error("Firebase Init Error", e);
+            alert("Firebase Init Failed: " + e.message);
+        }
+    </script>
+    <script src="assets/js/products.service.js"></script>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="deals.html" class="active">Today's Deals</a></li>
+            <li><a href="orders.html">Orders</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="flash-sale-banner">
+        <span>⚡ FLASH SALE ENDS IN: </span>
+        <div id="countdown" class="countdown-timer">00:00:00</div>
+    </div>
+
+    <div class="products-page-container">
+        <!-- Sidebar -->
+        <aside class="filters-sidebar">
+            <h3>Deal Type</h3>
+            <!-- Simple filter links -->
+            <ul style="list-style:none; padding:0; line-height:2;">
+                <li><a href="#" class="active-filter" style="font-weight:bold; color:#cc0c39;">All Deals</a></li>
+                <li><a href="#">Lightning Deals</a></li>
+                <li><a href="#">Savings & Sales</a></li>
+                <li><a href="#">Prime Early Access</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="products-main" style="width:100%;">
+            <div class="products-header">
+                <h1>Today's Deals</h1>
+                <p>Shop daily deals and limited-time offers.</p>
+            </div>
+
+            <div class="product-grid" id="deals-grid">
+                <!-- 8 Skeleton Cards for initial load -->
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+                <div class="product-card skeleton-card">
+                    <div class="skeleton skeleton-img"></div>
+                    <div class="skeleton skeleton-title"></div>
+                    <div class="skeleton skeleton-price"></div>
+                    <div class="skeleton skeleton-btn"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel4">
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+    <script src="assets/js/navbar.js"></script>
+    <script src="assets/js/toast.js"></script>
+    <script src="assets/js/chat.js"></script>
+    <script defer src="assets/js/cart-badge.js"></script>
+    <script>
+        // Inline script for Deals logic (or move to deals.js)
+        document.addEventListener('DOMContentLoaded', async () => {
+            // 1. Countdown Logic
+            startCountdown();
+
+            // 2. Fetch Deals
+            const grid = document.getElementById('deals-grid');
+            try {
+                // Fetch products with a discount (simulated by fetching all and filtering, or specific query)
+                // Since we don't have a 'getDeals' method in service yet, we can use getProducts and filter client side
+                // OR add a getDeals method. Let's filter client side for speed.
+                const { data } = await window.ProductService.getProducts(1, { sortBy: 'price_asc' });
+
+                // Simulate deals by picking random items or those with discount_percentage > 0
+                // Our mock data might not have 'discount_percentage' populated effectively on all, 
+                // so let's mock it for the demo if needed, or filter strictly.
+                // Assuming seed data has some discounts.
+
+                const deals = data.filter(p => p.discount_percentage > 0 || Math.random() > 0.7); // Fallback random deals for demo
+
+                if (deals.length === 0) {
+                    grid.innerHTML = '<p>No active deals right now.</p>';
+                } else {
+                    grid.innerHTML = '';
+                    deals.forEach(product => {
+                        // Ensure it has a discount for display
+                        const discount = product.discount_percentage > 0 ? product.discount_percentage : Math.floor(Math.random() * 20) + 10;
+                        const originalPrice = (product.price * (1 + discount / 100)).toFixed(2);
+
+                        const imgSrc = product.image || 'https://via.placeholder.com/200x200?text=No+Image';
+                        const card = document.createElement('div');
+                        card.className = 'product-card';
+                        card.innerHTML = `
+                             <div style="position:absolute; top:10px; left:10px; z-index:10;">
+                                <span class="deal-badge">-${discount}%</span>
+                                <span style="color:#cc0c39; font-weight:bold;">Limited time deal</span>
+                             </div>
+                             <a href="product-detail.html?id=${product.id}" style="text-decoration:none; color:inherit; display:block; margin-top:25px;">
+                                <img src="${imgSrc}" loading="lazy" onerror="this.src='https://via.placeholder.com/200x200?text=No+Image'" style="height:180px; width:100%; object-fit:contain; margin-bottom:10px;">
+                                <h3>${product.title}</h3>
+                             </a>
+                             <div style="margin-top:5px;">
+                                <span style="font-size:1.2rem; font-weight:bold;">₹${Number(product.price).toFixed(2)}</span>
+                                <span style="text-decoration:line-through; color:#555; font-size:0.9rem;">₹${originalPrice}</span>
+                             </div>
+                             <button class="add-btn" style="margin-top:10px;">Add to Cart</button>
+                        `;
+
+                        // Add to Cart Logic
+                        const btn = card.querySelector('.add-btn');
+                        btn.addEventListener('click', () => {
+                            const cartItem = {
+                                id: product.id,
+                                name: product.title,
+                                price: product.price,
+                                img: product.image,
+                                quantity: 1
+                            };
+                            document.dispatchEvent(new CustomEvent('add-to-cart', { detail: cartItem }));
+                            if (window.Toast) window.Toast.success('Added to Cart!');
+                        });
+
+                        grid.appendChild(card);
+                    });
+                }
+
+            } catch (e) {
+                console.error(e);
+                grid.innerHTML = '<p>Error loading deals.</p>';
+            }
+        });
+
+        function startCountdown() {
+            const display = document.getElementById('countdown');
+            // Set end time to 24 hours from now (or fixed time)
+            let duration = 5 * 60 * 60 + 30 * 60; // 5 hours 30 mins
+
+            const timer = setInterval(() => {
+                duration--;
+
+                const h = Math.floor(duration / 3600);
+                const m = Math.floor((duration % 3600) / 60);
+                const s = duration % 60;
+
+                display.textContent = `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+
+                if (duration <= 0) clearInterval(timer);
+            }, 1000);
+        }
+    </script>
+    <script src="assets/js/cart.js"></script>
+    <script defer src="assets/js/cart-badge.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up - Chaitanya Mart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/product.css">
+    <style>
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .auth-container h2 {
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: #111;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 700;
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: #111;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #a6a6a6;
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .form-group input:focus {
+            box-shadow: 0 0 5px rgba(228, 121, 17, 0.5);
+            border-color: #e77600;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 12px;
+            background: #f0c14b;
+            border: 1px solid #a88734;
+            border-radius: 4px;
+            color: #111;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) inset;
+        }
+
+        .auth-btn:hover {
+            background: #f4d078;
+        }
+
+        .auth-footer {
+            margin-top: 20px;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+        }
+
+        .auth-footer a {
+            color: #0066c0;
+            text-decoration: none;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .message-box {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 13px;
+            display: none;
+            text-align: center;
+        }
+
+        .message-box.error {
+            display: block;
+            background-color: #fdf3f5;
+            color: #d0021b;
+            border: 1px solid #eaeded;
+            border-left: 5px solid #d0021b;
+        }
+
+        .message-box.success {
+            display: block;
+            background-color: #f1f8e9;
+            color: #2e7d32;
+            border: 1px solid #c5e1a5;
+            border-left: 5px solid #2e7d32;
+        }
+
+        .toggle-password {
+            margin-top: 5px;
+            background: none;
+            border: none;
+            color: #0066c0;
+            cursor: pointer;
+            font-size: 12px;
+            padding: 0;
+            text-align: right;
+            display: block;
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+        </a>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="deals.html">Today's Deals</a></li>
+            <li><a href="cart.html">Cart</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <div class="auth-container">
+        <h2>Create Account</h2>
+        <form id="signup-form">
+            <div class="form-group">
+                <label for="name">Your name</label>
+                <input type="text" id="name" placeholder="First and last name" required />
+            </div>
+
+            <div class="form-group">
+                <label for="country">Country</label>
+                <input type="text" id="country" placeholder="" required />
+            </div>
+
+            <div class="form-group">
+                <label for="status">Preferred Status</label>
+                <input type="text" id="status" placeholder="e.g. Gold, Premium" />
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required />
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="At least 6 characters" />
+                <button type="button" class="toggle-password" id="toggle-password">Show Password</button>
+            </div>
+
+            <button type="submit" class="auth-btn" id="signup-btn">Create your Chaitanya Mart account</button>
+            <div id="message" class="message-box"></div>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+
+    <footer>
+        <div class="foot-panel1">Back to Top</div>
+        <div class="foot-panel2">
+            <ul>
+                <p>Get to Know Us</p>
+                <a>Careers</a>
+                <a>Blog</a>
+                <a>About Chaitanya Mart</a>
+                <a>Investor Relations</a>
+                <a>Chaitanya Mart Devices</a>
+                <a>Chaitanya Mart Science</a>
+            </ul>
+        </div>
+        <div class="foot-panel3">
+            <div class="logo">Chaitanya Mart</div>
+        </div>
+        <div class="foot-panel4">
+            <div class="pages">
+                <a>Conditions of Use</a>
+                <a>Privacy Notice</a>
+                <a>Your Ads Privacy Choices</a>
+            </div>
+            <div class="copyright">© 1996-2025, Chaitanya Mart. All rights reserved</div>
+        </div>
+    </footer>
+
+
+    <script src="assets/js/config.js"></script>
+    <!-- INLINED FIREBASE CONFIG (Required for file:// execution) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import {
+            getFirestore,
+            collection,
+            getDocs,
+            getDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            doc,
+            setDoc,
+            query,
+            where,
+            orderBy,
+            limit,
+            startAfter,
+            Timestamp
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+        import {
+            getAuth,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCxU1AuqvaYzhIxfrrM6G7C-SUbI-LMzeQ",
+            authDomain: "clone-fc267.firebaseapp.com",
+            projectId: "clone-fc267",
+            storageBucket: "clone-fc267.firebasestorage.app",
+            messagingSenderId: "534034037428",
+            appId: "1:534034037428:web:91dfc3088f593d912a75e1",
+            measurementId: "G-0245L649PP"
+        };
+
+        try {
+            const app = initializeApp(firebaseConfig);
+            const db = getFirestore(app);
+            const auth = getAuth(app);
+
+            // Expose to window
+            window.firebaseApp = app;
+            window.db = db;
+            window.auth = auth;
+
+            window.FirebaseAuth = {
+                signInWithEmailAndPassword, createUserWithEmailAndPassword,
+                signOut, onAuthStateChanged, updateProfile
+            };
+
+            window.Firestore = {
+                collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc,
+                doc, setDoc, query, where, orderBy, limit, startAfter, Timestamp
+            };
+
+            console.log("Firebase Inlined Initialized");
+        } catch (e) {
+            console.error("Firebase Init Error", e);
+            alert("Firebase Init Failed: " + e.message);
+        }
+    </script>
+    <script src="assets/js/navbar.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Dependencies: firebase-config.js must be loaded
+
+            const form = document.getElementById("signup-form");
+            const msgBox = document.getElementById("message");
+            const signupBtn = document.getElementById("signup-btn");
+            const toggleBtn = document.getElementById("toggle-password");
+            const passwordInput = document.getElementById("password");
+
+            // Toggle password
+            toggleBtn.addEventListener("click", () => {
+                const type = passwordInput.type === "password" ? "text" : "password";
+                passwordInput.type = type;
+                toggleBtn.innerText = type === "text" ? "Hide Password" : "Show Password";
+            });
+
+            function showError(text) {
+                msgBox.innerText = text;
+                msgBox.classList.add("error");
+                msgBox.classList.remove("success");
+                msgBox.style.display = 'block';
+            }
+
+            function showSuccess(text) {
+                msgBox.innerText = text;
+                msgBox.classList.add("success");
+                msgBox.classList.remove("error");
+                msgBox.style.display = 'block';
+            }
+
+            function resetBtn() {
+                signupBtn.disabled = false;
+                signupBtn.innerText = "Create your Chaitanya Mart account";
+            }
+
+            form.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                msgBox.className = 'message-box'; // reset
+                msgBox.style.display = 'none';
+
+                if (!window.auth || !window.db) {
+                    showError("System Error: Firebase not initialized. Please refresh.");
+                    return;
+                }
+
+                signupBtn.disabled = true;
+                signupBtn.innerText = "Verifying...";
+
+                const name = document.getElementById("name").value.trim();
+                const country = document.getElementById("country").value.trim(); // Note: ID might be 'country'
+                const status = document.getElementById("status").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const password = document.getElementById("password").value.trim();
+
+                if (!email || !password || !name) {
+                    showError("Please enter all required fields.");
+                    resetBtn();
+                    return;
+                }
+
+                if (password.length < 6) {
+                    showError("Password must be at least 6 characters.");
+                    resetBtn();
+                    return;
+                }
+
+                try {
+                    // Firebase Sign Up
+                    const { createUserWithEmailAndPassword, updateProfile } = window.FirebaseAuth;
+                    const { doc, setDoc } = window.Firestore; // Ensure these are exported in firebase-config.js "Firestore" object
+
+                    const userCredential = await createUserWithEmailAndPassword(window.auth, email, password);
+                    const user = userCredential.user;
+
+                    // Update Profile
+                    await updateProfile(user, { displayName: name });
+
+                    // Create User Document in Firestore
+                    await setDoc(doc(window.db, "users", user.uid), {
+                        id: user.uid,
+                        email: email,
+                        full_name: name,
+                        country: country || "",
+                        status: status || "Bronze",
+                        created_at: new Date().toISOString()
+                    });
+
+                    showSuccess("Account created successfully! Redirecting...");
+                    signupBtn.innerText = "Redirecting...";
+
+                    // Store session info (Firebase handles this, but for app compat)
+                    localStorage.setItem("sb-user", JSON.stringify({
+                        id: user.uid,
+                        email: user.email,
+                        user_metadata: { full_name: name }
+                    }));
+                    // No explicit session object in Firebase similar to Supabase, but we can mock or just ignore if app checks user
+
+                    setTimeout(() => {
+                        window.location.href = "index.html";
+                    }, 1500);
+
+                } catch (error) {
+                    console.error(error);
+                    let msg = error.message;
+                    if (error.code === 'auth/email-already-in-use') {
+                        msg = "This email is already registered. Please sign in.";
+                    } else if (error.code === 'auth/weak-password') {
+                        msg = "Password should be at least 6 characters.";
+                    }
+                    showError(msg);
+                    resetBtn();
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

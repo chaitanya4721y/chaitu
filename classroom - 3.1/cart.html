@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/cart.css">
+  <link rel="stylesheet" href="assets/css/payment.css">
+  <link rel="stylesheet" href="assets/css/demoPay.css">
+</head>
+
+<body>
+  <script src="assets/js/payment.js"></script>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-logo">
+      <a href="index.html" class="logo">
+        <img src="images/amazon-logo.png" alt="Chaitanya Mart" class="amazon-logo-img">
+      </a>
+    </div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="deals.html">Today's Deals</a></li>
+      <li><a href="orders.html">Orders</a></li>
+      <li><a href="cart.html" class="active">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Cart Section -->
+  <main class="cart-container">
+    <h1 class="page-title">Your Shopping Cart</h1>
+
+    <!-- Cart Items -->
+    <div id="cart-items" class="cart-items"></div>
+
+
+    <!-- Order Summary -->
+    <aside class="order-summary">
+      <h2>Order Summary</h2>
+      <div class="summary-items" id="summary-items"></div>
+      <div class="summary-totals">
+        <div class="totals-line"><span>Total Items:</span><span id="summary-total-items">0</span></div>
+        <div class="totals-line"><span>Subtotal:</span><span id="summary-subtotal">₹0.00</span></div>
+        <div class="totals-line"><span>Shipping:</span><span id="summary-shipping">₹5.00</span></div>
+        <div class="totals-line total-line"><span>Total:</span><span id="summary-total">₹0.00</span></div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">Proceed to Checkout</button>
+    </aside>
+
+  </main>
+
+
+
+  <script src="assets/js/config.js"></script>
+  <!-- INLINED FIREBASE CONFIG (Required for file:// execution) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      getDocs,
+      getDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      doc,
+      setDoc,
+      query,
+      where,
+      orderBy,
+      limit,
+      startAfter,
+      Timestamp
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCxU1AuqvaYzhIxfrrM6G7C-SUbI-LMzeQ",
+      authDomain: "clone-fc267.firebaseapp.com",
+      projectId: "clone-fc267",
+      storageBucket: "clone-fc267.firebasestorage.app",
+      messagingSenderId: "534034037428",
+      appId: "1:534034037428:web:91dfc3088f593d912a75e1",
+      measurementId: "G-0245L649PP"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+      const auth = getAuth(app);
+
+      // Expose to window
+      window.firebaseApp = app;
+      window.db = db;
+      window.auth = auth;
+
+      window.Firestore = {
+        collection, getDocs, getDoc, addDoc, updateDoc, deleteDoc,
+        doc, setDoc, query, where, orderBy, limit, startAfter, Timestamp
+      };
+
+      window.FirebaseAuth = {
+        signInWithEmailAndPassword, createUserWithEmailAndPassword,
+        signOut, onAuthStateChanged, updateProfile
+      };
+
+      console.log("Firebase Inlined Initialized");
+    } catch (e) {
+      console.error("Firebase Init Error", e);
+      alert("Firebase Init Failed: " + e.message);
+    }
+  </script>
+  <script src="assets/js/products.service.js"></script>
+  <script src="assets/js/navbar.js"></script>
+  <script src="assets/js/toast.js"></script>
+  <script src="assets/js/chat.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script defer src="assets/js/cart-badge.js"></script>
+  <script src="assets/js/demoPay-qr.js"></script>
+  <script src="assets/js/demoPay.js"></script>
+
+
+
+
+</body>
+
+</html>
